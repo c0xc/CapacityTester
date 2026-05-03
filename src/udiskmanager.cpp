@@ -71,8 +71,11 @@ UDiskManager::deviceFilePath(const QString &device)
     QString block_if = "org.freedesktop.UDisks2.Block"; //interface for block section
 
     QVariant var = getVariant(deviceDbusPath(device), block_if, "Device");
+    QByteArray dev_path_bytes = var.toByteArray();
+    while (!dev_path_bytes.isEmpty() && dev_path_bytes.endsWith('\0'))
+        dev_path_bytes.chop(1);
 
-    return var.toByteArray();
+    return QString::fromLocal8Bit(dev_path_bytes);
 }
 
 bool

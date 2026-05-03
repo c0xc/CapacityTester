@@ -85,7 +85,7 @@ const
         else
         {
             //X (no B)
-            formatted += symbol;
+            formatted += QChar(symbol);
         }
     }
     else if (format & Standard)
@@ -100,7 +100,7 @@ const
         {
             //XB
             formatted += " ";
-            formatted += symbol;
+            formatted += QChar(symbol);
             if (format & BinaryPrefix) formatted += "i";
             formatted += "B";
         }

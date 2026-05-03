@@ -658,7 +658,7 @@ CapacityTesterCli::initializationStarted(qint64 total)
 
     out << endl;
     out << "Initializing...\t";
-    out << QString(4, 32);
+    out << QString(4, QChar(' '));
     out << endl;
 
 }
@@ -674,7 +674,7 @@ CapacityTesterCli::initialized(qint64 size, double avg_speed)
 
     //Print progress
     QString str_p = QString("%1%").arg(p).rightJustified(4);
-    out << QString(4, 8);
+    out << QString(4, QChar('\b'));
     out << str_p;
     out << endl;
 
@@ -685,9 +685,9 @@ CapacityTesterCli::writeStarted()
 {
     out << endl;
     out << "Writing...\t";
-    out << QString(1, 32);
+    out << QString(1, QChar(' '));
     out << "...";
-    out << QString(1, 32);
+    out << QString(1, QChar(' '));
     str_write_speed.clear();
     out << endl;
 
@@ -698,8 +698,8 @@ CapacityTesterCli::verifyStarted()
 {
     out << endl;
     out << "Verifying...\t";
-    out << QString(4, 32); //100%
-    out << QString(1, 32);
+    out << QString(4, QChar(' ')); //100%
+    out << QString(1, QChar(' '));
     str_verify_speed.clear();
     out << endl;
 
@@ -717,8 +717,8 @@ CapacityTesterCli::written(qint64 written, double avg_speed)
     QString str_avg =
         QString("%1 MB/s").
         arg((int)avg_speed);
-    out << QString(4, 8);
-    out << QString(1 + str_write_speed.size(), 8);
+    out << QString(4, QChar('\b'));
+    out << QString(1 + str_write_speed.size(), QChar('\b'));
     str_write_speed = str_avg;
     out << str_p;
     out << " " << str_avg;
@@ -738,8 +738,8 @@ CapacityTesterCli::verified(qint64 read, double avg_speed)
     QString str_avg =
         QString("%1 MB/s").
         arg((int)avg_speed);
-    out << QString(4, 8);
-    out << QString(1 + str_verify_speed.size(), 8);
+    out << QString(4, QChar('\b'));
+    out << QString(1 + str_verify_speed.size(), QChar('\b'));
     str_verify_speed = str_avg;
     out << str_p;
     out << " " << str_avg;

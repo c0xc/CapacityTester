@@ -10,3 +10,7 @@ VERSION
 
 /moc_*.h
 /moc_*.cpp
+
+/build/
+/AblageP/
+

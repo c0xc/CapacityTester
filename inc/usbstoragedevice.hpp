@@ -58,7 +58,6 @@ typedef struct usb_device usb_dev;
 #include <QVector>
 #include <QVariant>
 #include <QFileInfo>
-#include <QRegExp>
 
 #include "classlogger.hpp"
 

@@ -108,7 +108,6 @@ DEFINE_DEVPROPKEY(DEVPKEY_Device_SecuritySDS,            0xa45c254e, 0xdf1c, 0x4
 
 #include <QStringList>
 #include <QSharedPointer>
-#include <QRegExp>
 
 #include "classlogger.hpp"
 

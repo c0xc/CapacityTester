@@ -25,10 +25,65 @@
 
 //#include <QtGlobal> //Q_FUNC_INFO
 #include <QString>
-#include <QRegExp>
 #include <QFile>
 #include <QTextStream>
 #include <QProcessEnvironment>
+
+//QRegExp compatibility
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+#include <QRegularExpression>
+
+class QRegExp
+{
+public:
+    QRegExp() = default;
+
+    QRegExp(const QString &pattern)
+        : m_rx(pattern)
+    {
+    }
+
+    void
+    setPattern(const QString &pattern)
+    {
+        m_rx.setPattern(pattern);
+        m_match = QRegularExpressionMatch();
+    }
+
+    bool
+    isEmpty() const
+    {
+        return m_rx.pattern().isEmpty();
+    }
+
+    bool
+    exactMatch(const QString &text) const
+    {
+        const QRegularExpression anchored(QString("\\A(?:%1)\\z").arg(m_rx.pattern()),
+            m_rx.patternOptions());
+        return anchored.match(text).hasMatch();
+    }
+
+    int
+    indexIn(const QString &text)
+    {
+        m_match = m_rx.match(text);
+        return m_match.hasMatch() ? m_match.capturedStart(0) : -1;
+    }
+
+    QString
+    cap(int index) const
+    {
+        return m_match.captured(index);
+    }
+
+private:
+    QRegularExpression m_rx;
+    QRegularExpressionMatch m_match;
+};
+#else
+#include <QRegExp>
+#endif
 
 #define CSTR(x) QStr(x).c_str()
 #define CSTR0(x) qUtf8Printable(x)

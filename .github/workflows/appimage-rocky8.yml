@@ -1,0 +1,27 @@
+---
+name: Build AppImage executable (Rocky 8)
+
+on:
+  push:
+
+jobs:
+  build-appimage:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run rocky-8 build action
+        uses: c0xc/github-build-qt-appimage-action@rocky-8
+        with:
+          recipe: .build_pipe_vars
+      - name: 'Upload Artifact'
+        uses: actions/upload-artifact@v7
+        with:
+          name: executable-rocky8
+          path: build.tar
+      - name: 'Upload AppImage'
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/full/CapacityTester-x86_64.AppImage
+          archive: false
